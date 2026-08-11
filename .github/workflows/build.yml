@@ -1,0 +1,46 @@
+# GitHub Actions 云端编译 —— 免费、无需 Mac
+# 用法：代码推到 GitHub 后，仓库 Actions 页面点 "Run workflow"，等几分钟下载 NetTools-unsigned-ipa 即可。
+name: 构建 iOS 安装包
+
+on:
+  workflow_dispatch:      # 手动触发（推荐）
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: macos-14
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+    steps:
+      - name: 拉取代码
+        uses: actions/checkout@v4
+
+      - name: 安装 xcodegen（生成 Xcode 工程）
+        run: brew install xcodegen
+
+      - name: 生成 Xcode 工程
+        run: xcodegen generate
+
+      - name: 编译（免签名，交给 AltStore 装的时候再签）
+        run: |
+          xcodebuild -project NetTools.xcodeproj \
+                     -scheme NetTools \
+                     -configuration Release \
+                     -destination 'generic/platform=iOS' \
+                     -derivedDataPath build \
+                     CODE_SIGNING_ALLOWED=NO \
+                     CODE_SIGNING_REQUIRED=NO \
+                     build
+
+      - name: 打包 IPA
+        run: |
+          mkdir -p Payload
+          cp -R "build/Build/Products/Release-iphoneos/NetTools.app" Payload/
+          zip -qr NetTools.ipa Payload
+
+      - name: 上传安装包
+        uses: actions/upload-artifact@v4
+        with:
+          name: NetTools-unsigned-ipa
+          path: NetTools.ipa

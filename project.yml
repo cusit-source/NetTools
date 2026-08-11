@@ -1,0 +1,45 @@
+# xcodegen 工程描述文件 —— 云端编译时用 xcodegen 自动生成 Xcode 工程
+name: NetTools
+options:
+  bundleIdPrefix: com.nettools
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+targets:
+  NetTools:
+    type: application
+    platform: iOS
+    sources:
+      - NetToolsApp.swift
+      - NetInterface.swift
+      - NetworkInfoProvider.swift
+      - Pinger.swift
+      - DNSResolver.swift
+      - NetworkInfoView.swift
+      - PingView.swift
+      - DNSView.swift
+    scheme: {}
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: 网络工具
+        CFBundleShortVersionString: "1.0.0"
+        CFBundleVersion: "1"
+        UILaunchScreen: {}
+        NSLocalNetworkUsageDescription: 需要访问本地网络以进行 Ping 与网络信息展示
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.nettools.app
+        PRODUCT_NAME: NetTools
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
+        CODE_SIGN_STYLE: Automatic
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
