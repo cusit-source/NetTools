@@ -45,9 +45,20 @@ struct PingView: View {
 
     @ViewBuilder
     private var resultsContent: some View {
+        emptyHint
+        rowsList
+        summaryBlock
+    }
+
+    @ViewBuilder
+    private var emptyHint: some View {
         if pinger.rows.isEmpty && !pinger.isRunning {
             Text("点击“开始 Ping”").foregroundStyle(.secondary)
         }
+    }
+
+    @ViewBuilder
+    private var rowsList: some View {
         ForEach(pinger.rows, id: \.id) { r in
             HStack {
                 Text("#\(r.seq)")
@@ -56,6 +67,10 @@ struct PingView: View {
                     .foregroundStyle(r.ok ? .primary : .red)
             }
         }
+    }
+
+    @ViewBuilder
+    private var summaryBlock: some View {
         if let s = pinger.summary {
             VStack(alignment: .leading, spacing: 4) {
                 Text("发送 \(s.sent) · 接收 \(s.received) · 丢包 \(String(format: "%.0f%%", s.loss))")
