@@ -101,9 +101,9 @@ final class DNSQueryOperation {
 
     // MARK: - rdata 解析（尽力而为，压缩名可能解析不出）
 
-    private func parse(rrtype: UInt16, rdlen: UInt16, rdata: UnsafePointer<CChar>) -> DNSRecord {
+    private func parse(rrtype: UInt16, rdlen: UInt16, rdata: UnsafeRawPointer) -> DNSRecord {
         let len = Int(rdlen)
-        let raw = UnsafeRawPointer(rdata)
+        let raw = rdata
         let typeName: String = {
             switch rrtype {
             case 1:  return "A"
