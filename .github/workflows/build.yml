@@ -7,6 +7,11 @@ on:
   push:
     branches: [ main ]
 
+# 显式声明权限：checkout 读代码 + 上传 IPA 成品（否则 upload-artifact 会因 GITHUB_TOKEN 受限失败）
+permissions:
+  contents: read
+  actions: write
+
 jobs:
   build:
     runs-on: macos-14
