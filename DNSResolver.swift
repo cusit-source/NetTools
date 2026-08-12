@@ -74,7 +74,7 @@ final class DNSQueryOperation {
         }
 
         let status = DNSServiceQueryRecord(&sdRef, 0, 0, name, type,
-                                           UInt16(kDNSSClass_IN), reply, unmanaged.toOpaque())
+                                           UInt16(1), reply, unmanaged.toOpaque())
         guard status == kDNSServiceErr_NoError, let ref = sdRef else {
             unmanaged.release()
             completion([])
@@ -86,7 +86,7 @@ final class DNSQueryOperation {
             let start = Date()
             var fds = fd_set()
             while !self.finished && Date().timeIntervalSince(start) < timeout {
-                fd_zero(&fds)
+                fds = fd_set()
                 if fd >= 0 { fd_set(Int(fd), &fds) }
                 var tv = timeval(tv_sec: 0, tv_usec: 100_000)
                 let rc = select(Int32(fd) + 1, &fds, nil, nil, &tv)

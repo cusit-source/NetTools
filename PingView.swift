@@ -21,7 +21,7 @@ struct PingView: View {
                         .pickerStyle(.segmented)
                     }
 
-                    Section("结果") {
+                    Section {
                         if pinger.rows.isEmpty && !pinger.isRunning {
                             Text("点击“开始 Ping”").foregroundStyle(.secondary)
                         }
@@ -42,6 +42,8 @@ struct PingView: View {
                             }
                             .font(.caption)
                         }
+                    } header: {
+                        Text("结果")
                     }
                 }
 
