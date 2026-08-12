@@ -84,12 +84,9 @@ final class DNSQueryOperation {
         DispatchQueue.global(qos: .userInitiated).async {
             let fd = DNSServiceRefSockFD(ref)
             let start = Date()
-            var fds = fd_set()
             while !self.finished && Date().timeIntervalSince(start) < timeout {
-                fds = fd_set()
-                if fd >= 0 { fd_set(Int(fd), &fds) }
-                var tv = timeval(tv_sec: 0, tv_usec: 100_000)
-                let rc = select(Int32(fd) + 1, &fds, nil, nil, &tv)
+                var pfd = pollfd(fd: fd, events: POLLIN, revents: 0)
+                let rc = poll(&pfd, nfds_t(1), 100)
                 if rc > 0 { _ = DNSServiceProcessResult(ref) }
             }
             DNSServiceRefDeallocate(ref)
