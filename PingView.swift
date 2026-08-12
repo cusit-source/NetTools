@@ -59,13 +59,13 @@ struct PingView: View {
 
     @ViewBuilder
     private var rowsList: some View {
-        ForEach(pinger.rows, id: \.id) { r in
-            HStack {
-                Text("#\(r.seq)")
-                Spacer()
-                Text(r.text)
-                    .foregroundStyle(r.ok ? .primary : .red)
-            }
+        if !pinger.rows.isEmpty {
+            Text(pinger.rows.map { row in
+                (row.ok ? "✓ " : "✗ ") + "#\(row.seq)  \(row.text)"
+            }.joined(separator: "\n"))
+            .font(.system(.body, design: .monospaced))
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.vertical, 4)
         }
     }
 
