@@ -48,7 +48,7 @@ struct PingView: View {
         if pinger.rows.isEmpty && !pinger.isRunning {
             Text("点击“开始 Ping”").foregroundStyle(.secondary)
         }
-        ForEach(pinger.rows) { r in
+        ForEach(pinger.rows, id: \.id) { r in
             HStack {
                 Text("#\(r.seq)")
                 Spacer()
