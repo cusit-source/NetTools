@@ -85,7 +85,7 @@ final class DNSQueryOperation {
             let fd = DNSServiceRefSockFD(ref)
             let start = Date()
             while !self.finished && Date().timeIntervalSince(start) < timeout {
-                var pfd = pollfd(fd: fd, events: POLLIN, revents: 0)
+                var pfd = pollfd(fd: fd, events: Int16(POLLIN), revents: 0)
                 let rc = poll(&pfd, nfds_t(1), 100)
                 if rc > 0 { _ = DNSServiceProcessResult(ref) }
             }
