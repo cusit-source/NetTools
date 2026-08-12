@@ -22,26 +22,7 @@ struct PingView: View {
                     }
 
                     Section {
-                        if pinger.rows.isEmpty && !pinger.isRunning {
-                            Text("点击“开始 Ping”").foregroundStyle(.secondary)
-                        }
-                        ForEach(pinger.rows) { r in
-                            HStack {
-                                Text("#\(r.seq)")
-                                Spacer()
-                                Text(r.text)
-                                    .foregroundStyle(r.ok ? .primary : .red)
-                            }
-                        }
-                        if let s = pinger.summary {
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text("发送 \(s.sent) · 接收 \(s.received) · 丢包 \(String(format: "%.0f%%", s.loss))")
-                                if let min = s.min, let avg = s.avg, let max = s.max {
-                                    Text("最小 \(String(format: "%.1f", min))ms · 平均 \(String(format: "%.1f", avg))ms · 最大 \(String(format: "%.1f", max))ms")
-                                }
-                            }
-                            .font(.caption)
-                        }
+                        resultsContent
                     } header: {
                         Text("结果")
                     }
@@ -59,6 +40,30 @@ struct PingView: View {
                 .disabled(pinger.isRunning || resolving)
             }
             .navigationTitle("Ping 测试")
+        }
+    }
+
+    @ViewBuilder
+    private var resultsContent: some View {
+        if pinger.rows.isEmpty && !pinger.isRunning {
+            Text("点击“开始 Ping”").foregroundStyle(.secondary)
+        }
+        ForEach(pinger.rows) { r in
+            HStack {
+                Text("#\(r.seq)")
+                Spacer()
+                Text(r.text)
+                    .foregroundStyle(r.ok ? .primary : .red)
+            }
+        }
+        if let s = pinger.summary {
+            VStack(alignment: .leading, spacing: 4) {
+                Text("发送 \(s.sent) · 接收 \(s.received) · 丢包 \(String(format: "%.0f%%", s.loss))")
+                if let min = s.min, let avg = s.avg, let max = s.max {
+                    Text("最小 \(String(format: "%.1f", min))ms · 平均 \(String(format: "%.1f", avg))ms · 最大 \(String(format: "%.1f", max))ms")
+                }
+            }
+            .font(.caption)
         }
     }
 
