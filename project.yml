@@ -5,6 +5,7 @@ options:
   deploymentTarget:
     iOS: "15.0"
   createIntermediateGroups: true
+  projectFormat: Xcode 15.0
 targets:
   NetTools:
     type: application
